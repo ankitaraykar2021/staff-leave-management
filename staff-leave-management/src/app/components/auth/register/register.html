@@ -1,0 +1,73 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card p-4 shadow">
+        <h4 class="text-center mb-3">Registration</h4>
+
+        <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+          <!-- Role -->
+          <div class="mb-3">
+            <label>Register As</label>
+            <select class="form-select" formControlName="role">
+              <option value="HOD">HOD</option>
+              <option value="STAFF">Staff</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>Name</label>
+            <input class="form-control" formControlName="name" />
+          </div>
+
+          <div class="mb-3">
+            <label>Username</label>
+            <input class="form-control" formControlName="username" />
+          </div>
+
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" formControlName="email" />
+          </div>
+
+          <div class="mb-3">
+            <label>Contact Number</label>
+            <input class="form-control" formControlName="contactNumber" />
+          </div>
+
+          <div class="mb-3">
+            <label>Department</label>
+            <select class="form-select" formControlName="departmentId">
+              <option value="">Select</option>
+              @for (dept of departments; track dept.id) {
+                <option [value]="dept.id">{{ dept.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" formControlName="password" />
+          </div>
+
+          <div class="mb-3">
+            <label>Profile Image (optional)</label>
+            <input type="file" class="form-control" />
+          </div>
+
+          <button class="btn btn-success w-100" type="submit">
+            Register
+          </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+          <a routerLink="/">Back to Login</a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

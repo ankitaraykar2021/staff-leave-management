@@ -1,0 +1,40 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+        <h5 class="text-center" style="color: cornflowerblue;">Staff Leave Management</h5>
+
+      <div class="card p-4 shadow">
+        <h6 class="text-center mb-3">Login</h6>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+          <div class="mb-3">
+            <label>Username</label>
+            <input class="form-control" formControlName="username" />
+          </div>
+
+          <div class="mb-3">
+            <label>Password</label>
+            <input
+              type="password"
+              class="form-control"
+              formControlName="password" />
+          </div>
+          @if (errorMessage) {
+          <div class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+        }
+          <button class="btn btn-primary w-100" type="submit">
+            Login
+          </button>
+
+        </form>
+      <div class="text-center">
+          <a routerLink="/register">New user? Register here</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

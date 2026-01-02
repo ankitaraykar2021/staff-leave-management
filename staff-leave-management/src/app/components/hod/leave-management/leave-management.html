@@ -1,0 +1,46 @@
+<h4>Leave Management</h4>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Sr No</th>
+      <th>Staff Name</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (leave of leaves; track leave.id; let i = $index) {
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ leave.staffName }}</td>
+        <td>{{ leave.fromDate }}</td>
+        <td>{{ leave.toDate }}</td>
+        <td>{{ leave.reason }}</td>
+        <td>
+          <span class="badge" [appLeaveStatus]="leave.status">
+                {{ leave.status }}
+                </span>
+        </td>
+        <td>
+          @if (leave.status === 'PENDING') {
+            <button class="btn btn-sm btn-success me-1"
+              (click)="approveLeave(leave)">
+              Approve
+            </button>
+            <button class="btn btn-sm btn-danger"
+              (click)="rejectLeave(leave)">
+              Reject
+            </button>
+          } @else {
+            —
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,18 @@
+<div class="sidebar bg-dark text-white p-3">
+  <h5 class="mb-4">Menu</h5>
+
+  <a routerLink="dashboard" routerLinkActive="active-link" class="sidebar-item"> Dashboard </a>
+
+  @if (auth.isHod()) {
+    <a routerLink="staff" routerLinkActive="active-link" class="sidebar-item">Staff Management </a>
+  }
+
+  <a routerLink="leaves" routerLinkActive="active-link" class="sidebar-item">
+    Leave Management
+  </a>
+
+  <hr class="text-secondary">
+  <button class="btn btn-sm btn-danger w-100 mt-2" (click)="logout()">
+    Logout
+  </button>
+</div>
